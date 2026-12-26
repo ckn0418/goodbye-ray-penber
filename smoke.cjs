@@ -1,0 +1,25 @@
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const source=f=>fs.readFileSync(f,'utf8');
+const elements={};
+for(const [,id] of source('index.html').matchAll(/id="(\w+)"/g)) elements[id]={};
+const {page,save,line,zoom,effect,reset}=elements;
+let clips=0, downloads=0, labels=[];
+const ctx={drawImage(){},save(){},restore(){},clip(){clips++},fillRect(){},translate(){},rotate(){},scale(){},getImageData(){return {data:new Uint8ClampedArray(360*396*4)}},putImageData(){},fillText(t){labels.push(t)}};
+page.getContext=()=>ctx;
+page.toDataURL=type=>{assert.equal(type,'image/png');return 'data:image/png;base64,'};
+const document={getElementById:id=>elements[id],createElement:()=>({getContext:()=>ctx,click(){downloads++}})};
+const sandbox={document,Image:class{set src(s){let b=Buffer.from(s.split(',')[1],'base64');assert.equal(b.readUInt16LE(26),681);assert.equal(b.readUInt16LE(28),1102);this.naturalWidth=681;this.onload()}},Path2D:class{},createImageBitmap:async()=>({width:323,height:363,close(){}})};
+vm.runInNewContext(source('template.js')+'\n'+source('editor.js'),sandbox);
+assert.equal(save.disabled,false);
+(async()=>{
+effect.selectedIndex=0;
+await sandbox.load({type:'image/webp'});
+assert.equal(clips,2);
+line.value='굿바이\n테스트\n초과';line.oninput();
+assert.deepEqual(labels,['굿바이','테스트']);
+zoom.value=150;zoom.oninput();assert.equal(elements.size.value,'150%');
+save.onclick();assert.equal(downloads,1);
+reset.onclick();assert.equal(zoom.value,100);
+await sandbox.load({type:'text/plain'});assert.match(elements.status.textContent,/JPG/);
+console.log('PASS template dimensions, clipping calls, captions, zoom, download trigger, reset and invalid input');
+})();

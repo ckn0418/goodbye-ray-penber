@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>굿바이 레이펜버 생성기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eeeae0;color:#201f1d;font:15px system-ui,sans-serif;word-break:keep-all}
+main{display:grid;grid-template-columns:minmax(315px,460px) minmax(320px,390px);gap:6vw;justify-content:center;align-items:center;padding:36px 5%;min-height:100vh}
+section{width:100%}
+header{border-top:5px solid;padding-top:12px;display:flex;justify-content:space-between;font:bold 12px monospace;letter-spacing:2px}
+b{color:#b22a20}
+h1{font-size:clamp(29px,3vw,40px);letter-spacing:-2px;line-height:1.15;margin:20px 0 26px}
+button,textarea,select{font:inherit;border:1.5px solid #24231f;background:#fffdf6;color:inherit;border-radius:4px;padding:11px}
+button,select,input{cursor:pointer}
+button{font-weight:700}
+button:hover{box-shadow:3px 3px #191814}
+#pick,#save{width:100%;padding:16px;font-size:17px}
+#pick{border-style:dashed}
+#save{background:#b52e22;color:white;border:0}
+#save:disabled{background:#777}
+p,figcaption{font-size:13px;color:#605d55;text-align:center;margin:10px 0}
+label,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0;font-weight:650}
+input{flex:1;min-width:0;accent-color:#af3122}
+output{font:14px monospace;width:50px;text-align:right}
+select{padding:7px}
+textarea{width:100%;resize:none;line-height:1.4}
+footer button{white-space:nowrap}
+figure{margin:0;justify-self:center;width:min(100%,49vh);min-width:280px}
+canvas{display:block;width:100%;box-shadow:6px 7px #21201e33;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+@media(max-width:740px){main{display:flex;flex-direction:column;padding:20px;gap:16px}section{display:contents}figure{order:1;width:min(100%,330px)}article{order:2;width:100%;max-width:440px}header,h1,#pick{width:100%}h1,p{margin:0}}
+</style>
+<main>
+<section>
+<header><b>LAST TRAIN</b><span>MEME / 01</span></header>
+<h1>굿바이 레이펜버 생성기</h1>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="photo" hidden>
+<button id="pick">＋ 인물 사진 선택</button>
+<p id="status" role="status">여기에 사진을 끌어 놓거나 Ctrl + V로 붙여넣으세요.</p>
+<article>
+<label>크기 <input id="zoom" type="range" min="50" max="400" value="100"><output id="size"></output></label>
+<label>회전 <input id="angle" type="range" min="-180" max="180" value="0"><output id="degree"></output></label>
+<label>사진 효과 <select id="effect"><option>만화 인쇄</option><option>흑백</option><option>컬러</option></select></label>
+<label for="line">말풍선 대사</label>
+<textarea rows="2" maxlength="40" id="line">굿 바이,
+레이 펜버.</textarea>
+<footer><button id="reset">초기화</button><button id="save" disabled>PNG 저장 ↓</button></footer>
+<p>사진은 이 브라우저에서만 처리됩니다.</p>
+</article>
+</section>
+<figure><canvas id="page" width="681" height="1102" aria-label="만화 미리보기"></canvas>
+<figcaption>첫 컷에서 사진을 드래그해 위치를 맞추세요.</figcaption></figure>
+</main>
+<script src="template.js"></script>
+<script src="editor.js"></script>
+</html>
